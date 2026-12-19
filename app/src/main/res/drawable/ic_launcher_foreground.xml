@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Red square seal outer frame (inside 66dp circular safe zone) with warm rice-paper fill -->
+    <path
+        android:fillColor="#FAF6EC"
+        android:strokeColor="#B8231D"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round"
+        android:pathData="M33,28.5 L75,28.5 C77.5,28.5 79.5,30.5 79.5,33 L79.5,75 C79.5,77.5 77.5,79.5 75,79.5 L33,79.5 C30.5,79.5 28.5,77.5 28.5,75 L28.5,33 C28.5,30.5 30.5,28.5 33,28.5 Z" />
+
+    <!-- Subtle inner hairline accent of traditional seal -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#B8231D"
+        android:strokeAlpha="0.22"
+        android:strokeWidth="0.7"
+        android:pathData="M54,32.5 V75.5 M32.5,54 H75.5" />
+
+    <!-- Top-Left: 機 (2x2 seal layout) -->
+    <group
+        android:translateX="33"
+        android:translateY="33"
+        android:scaleX="0.95"
+        android:scaleY="0.95">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#B8231D"
+            android:strokeWidth="1.75"
+            android:strokeLineCap="square"
+            android:strokeLineJoin="round"
+            android:pathData="M1,6.5 H7 M4,1.5 V19 M4,7.5 L1.2,14.5 M4,8.5 L6.8,12.5 M10.5,2 L8.3,5.2 H11 L8.3,8.5 H11.2 M16.8,2 L14.8,5.2 H17.5 L14.8,8.5 H17.8 M8,11.5 H18.8 M10.8,11.5 L8.2,18.5 M10.4,14.5 L12.5,17.2 M13.2,1.5 V11.5 L16,18.3 H18.8 V15.8 M18,13.2 L13.8,18.2" />
+    </group>
+
+    <!-- Top-Right: 車 -->
+    <group
+        android:translateX="56"
+        android:translateY="33"
+        android:scaleX="0.95"
+        android:scaleY="0.95">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#B8231D"
+            android:strokeWidth="1.85"
+            android:strokeLineCap="square"
+            android:strokeLineJoin="miter"
+            android:pathData="M2.5,3.2 H17.5 M3.8,6.5 H16.2 V13.2 H3.8 Z M3.8,9.8 H16.2 M1.8,16.5 H18.2 M10,1.2 V19.2" />
+    </group>
+
+    <!-- Bottom-Left: 紅 -->
+    <group
+        android:translateX="33"
+        android:translateY="56"
+        android:scaleX="0.95"
+        android:scaleY="0.95">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#B8231D"
+            android:strokeWidth="1.8"
+            android:strokeLineCap="square"
+            android:strokeLineJoin="round"
+            android:pathData="M5.5,1.5 L2.2,6.5 H7.2 M7.6,4.5 L2.2,10.8 H8.2 M7.5,8.8 L8.8,11.6 M2.5,13.8 V18.8 M5.4,13.8 V17.8 M8.1,13.8 V16.8 M10.8,4.2 H18.2 M14.5,4.2 V17.5 M10.0,17.5 H19.0" />
+    </group>
+
+    <!-- Bottom-Right: 單 -->
+    <group
+        android:translateX="56"
+        android:translateY="56"
+        android:scaleX="0.95"
+        android:scaleY="0.95">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#B8231D"
+            android:strokeWidth="1.8"
+            android:strokeLineCap="square"
+            android:strokeLineJoin="miter"
+            android:pathData="M2.8,1.8 H8.5 V5.8 H2.8 Z M11.5,1.8 H17.2 V5.8 H11.5 Z M3.8,8.3 H16.2 V14.0 H3.8 Z M3.8,11.1 H16.2 M1.8,16.8 H18.2 M10,8.3 V19.2" />
+    </group>
+</vector>

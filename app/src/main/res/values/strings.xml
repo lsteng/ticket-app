@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">機車!紅單</string>
+
+    <!-- Navigation -->
+    <string name="nav_violations">罰則查詢</string>
+    <string name="nav_notices">注意事項</string>
+    <string name="nav_official_query">違規查詢</string>
+
+    <!-- Data disclaimer -->
+    <string name="data_disclaimer">資料更新：2026-12，依道路交通管理處罰條例與統一裁罰基準，僅供參考，以監理機關裁決為準</string>
+
+    <!-- Violations list & search -->
+    <string name="search_placeholder">搜尋違規名稱、法條、金額或備註（如：酒駕、安全帽、無照）</string>
+    <string name="search_clear_cd">清除搜尋關鍵字</string>
+    <string name="category_all">全部</string>
+    <string name="result_count_all">共 %1$d 筆罰則</string>
+    <string name="result_count_filtered">顯示 %1$d / %2$d 筆</string>
+    <string name="empty_search_title">找不到符合的違規項目</string>
+    <string name="empty_search_subtitle">試試其他關鍵字，或切換分類篩選條件</string>
+    <string name="reset_filters">重設篩選</string>
+    <string name="badge_pending_confirm">待確認</string>
+    <string name="badge_points">記點</string>
+    <string name="select_violation_prompt">請由左側清單點選任一違規項目，檢視完整裁罰金額、附帶處分與條文依據。</string>
+
+    <!-- Violation detail -->
+    <string name="detail_title">罰則詳情</string>
+    <string name="back_cd">返回上一頁</string>
+    <string name="label_code">編號</string>
+    <string name="label_category">分類</string>
+    <string name="label_law">法條</string>
+    <string name="label_fine_full">現行金額說明</string>
+    <string name="label_remark">備註與附帶處分</string>
+    <string name="label_diff_2012">與 2012 舊版差異</string>
+    <string name="label_source_law">來源條文</string>
+    <string name="pending_confirm_notice">本項目含有「待確認」標記，條文或部分級距仍待複查，實際裁罰請以監理機關最新公告與裁決為準。</string>
+
+    <!-- Notices tab -->
+    <string name="notices_title">記點與注意事項</string>
+    <string name="notices_subtitle">道路交通管理處罰條例現行記點制度與繳納提醒</string>
+    <string name="notices_disclaimer">本頁內容為現行通用制度整理，各項記點條件、折抵次數與吊扣處分皆以最新法規及監理機關裁決為準。</string>
+
+    <!-- Official query tab -->
+    <string name="official_query_title">線上違規查詢</string>
+    <string name="official_query_subtitle">前往交通部公路局監理服務網查詢個人未結案交通違規</string>
+    <string name="mvdis_card_title">監理服務網｜交通違規查詢</string>
+    <string name="mvdis_card_desc">點擊下方按鈕將以外部瀏覽器開啟官方監理服務網（https://www.mvdis.gov.tw/）。本 App 不內嵌網頁，亦不會存取您的個人查詢資料。</string>
+    <string name="mvdis_open_button">開啟監理服務網查詢</string>
+    <string name="mvdis_open_error">無法開啟外部瀏覽器，請手動前往 https://www.mvdis.gov.tw/</string>
+    <string name="mvdis_prepare_title">查詢前建議準備資料</string>
+    <string name="mvdis_prepare_body">• 車主身分證字號（或公司統一編號）\n• 出生年月日\n• 機車車牌號碼（如需查詢特定車輛）</string>
+    <string name="about_card_title">關於「機車!紅單」</string>
+    <string name="about_card_body">本 App 為 2012 年「機車!紅單」重做版，沿用紅印章與米白紙面概念重製，內建 98 筆 2026-12 現行機車違規罰則資料，離線即可查詢。\n\n• 罰則資料全本地、無登入、無定位、無自建分析\n• 底部含 Google AdMob 橫幅廣告（AdMob 依 Google 隱私權政策處理廣告相關資訊）\n• 聯絡信箱：reson.teng@gmail.com</string>
+</resources>

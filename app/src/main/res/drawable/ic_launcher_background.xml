@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Warm rice-paper base echoing 2012 red-seal background -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="108"
+                android:endY="108"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FAF5E9" />
+                <item android:offset="1.0" android:color="#EFE6D5" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Subtle light blue-gray vertical paper pinstripes inspired by 2012 bg.jpg -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#CFD8DF"
+        android:strokeAlpha="0.32"
+        android:strokeWidth="1.2"
+        android:pathData="M10,0 V108 M22,0 V108 M34,0 V108 M46,0 V108 M58,0 V108 M70,0 V108 M82,0 V108 M94,0 V108 M106,0 V108" />
+</vector>

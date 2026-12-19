@@ -1,0 +1,6 @@
+{
+  "name": "機車!紅單",
+  "description": "台灣機車交通違規罰則離線查詢工具（2026 重做版），收錄 98 筆現行罰則、關鍵字搜尋、分類篩選、記點注意事項與監理服務網查詢連結。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
