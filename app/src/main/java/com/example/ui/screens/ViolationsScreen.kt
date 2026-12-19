@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -54,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -191,30 +193,12 @@ private fun ViolationsListPane(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
       ) {
-        // 2012 紅色印章風格微型識別章
-        Surface(
-          shape = RoundedCornerShape(7.dp),
-          color = MaterialTheme.colorScheme.surface,
-          border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
-        ) {
-          Column(
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-          ) {
-            Text(
-              text = "機車",
-              style = MaterialTheme.typography.labelSmall,
-              fontWeight = FontWeight.ExtraBold,
-              color = MaterialTheme.colorScheme.primary,
-            )
-            Text(
-              text = "紅單",
-              style = MaterialTheme.typography.labelSmall,
-              fontWeight = FontWeight.ExtraBold,
-              color = MaterialTheme.colorScheme.primary,
-            )
-          }
-        }
+        // 2012 原始印章字形向量還原識別圖示（與 launcher adaptive icon 同源設計）
+        Image(
+          painter = painterResource(id = R.drawable.ic_seal_emblem),
+          contentDescription = stringResource(R.string.app_name),
+          modifier = Modifier.size(44.dp).testTag("header_seal_emblem"),
+        )
         Column {
           Text(
             text = stringResource(R.string.app_name),
