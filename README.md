@@ -9,11 +9,6 @@
 - **官方網站**：https://www.minwt.com/mobile/android/5101.html
 - **簽署與上架流程**：正式簽署金鑰已匯入 Play App Signing 由 Google 代管；本地上傳使用新 upload key（alias `upload`，keystore 不進 repo，路徑與密碼透過環境變數 `KEYSTORE_PATH`、`STORE_PASSWORD`、`KEY_PASSWORD` 提供）；upload key 若遺失可向 Google 申請重設。
 
-## 測試版分發（Firebase App Distribution）
-
-- **測試分發管道**：測試版建置（APK／AAB）透過 **Firebase App Distribution** 進行外部分發供測試者安裝測試；正式對外發布仍維持 **Google Play（Play App Signing）** 流程。
-- **與 App 程式碼之關係**：目前本專案內無 `google-services.json` 設定檔，亦未啟用任何 Firebase SDK 依賴；Firebase App Distribution 僅作為外部測試版分發管道，不需在 App 內整合 Firebase SDK。
-
 ## 視覺、原版 Icon 與啟動畫面（SplashScreen）
 
 - **Launcher Icon（直接沿用 2012 原始印章圖）**：
