@@ -6,7 +6,8 @@
 
 - **Application ID / Package**：`com.minwt.reson.ticket`
 - **Version**：`versionCode = 3` / `versionName = "2.0"`
-- **簽署與上架流程**：沿用既有 Google Play App 之 upload key 與 Play App Signing 流程上傳更新。
+- **官方網站**：https://www.minwt.com/mobile/android/5101.html
+- **簽署與上架流程**：正式簽署金鑰已匯入 Play App Signing 由 Google 代管；本地上傳使用新 upload key（alias `upload`，keystore 不進 repo，路徑與密碼透過環境變數 `KEYSTORE_PATH`、`STORE_PASSWORD`、`KEY_PASSWORD` 提供）；upload key 若遺失可向 Google 申請重設。
 
 ## 視覺與素材沿革
 
