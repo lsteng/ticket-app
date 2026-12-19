@@ -193,11 +193,14 @@ private fun ViolationsListPane(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
       ) {
-        // 2012 原始印章字形向量還原識別圖示（與 launcher adaptive icon 同源設計）
+        // 2012 原始 Icon-512.png 識別圖示（與 launcher icon 共用同一原圖資源）
         Image(
-          painter = painterResource(id = R.drawable.ic_seal_emblem),
+          painter = painterResource(id = R.drawable.ic_launcher_original),
           contentDescription = stringResource(R.string.app_name),
-          modifier = Modifier.size(44.dp).testTag("header_seal_emblem"),
+          modifier =
+            Modifier.size(44.dp)
+              .clip(RoundedCornerShape(8.dp))
+              .testTag("header_seal_emblem"),
         )
         Column {
           Text(
