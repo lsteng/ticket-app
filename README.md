@@ -1,6 +1,6 @@
 # 機車!紅單（2026 重做版）
 
-台灣機車交通違規罰則查詢 Android App，為 2012 年舊版「機車!紅單」（`com.minwt.reson.ticket`）以 Kotlin、Jetpack Compose 與 Material 3 重新打造之現代版本。
+台灣交通違規罰則查詢 Android App，涵蓋**機車、汽車、行人**三大運具／用路人類別（共 123 筆本地罰則資料），為 2012 年舊版「機車!紅單」（`com.minwt.reson.ticket`）以 Kotlin、Jetpack Compose 與 Material 3 重新打造之現代版本。
 
 ## 版本與上架資訊
 
@@ -9,44 +9,66 @@
 - **官方網站**：https://www.minwt.com/mobile/android/5101.html
 - **簽署與上架流程**：正式簽署金鑰已匯入 Play App Signing 由 Google 代管；本地上傳使用新 upload key（alias `upload`，keystore 不進 repo，路徑與密碼透過環境變數 `KEYSTORE_PATH`、`STORE_PASSWORD`、`KEY_PASSWORD` 提供）；upload key 若遺失可向 Google 申請重設。
 
-## 視覺與素材沿革
+## 測試版分發（Firebase App Distribution）
 
-- **沿用 2012 舊版印章概念重製**：
-  - **Launcher Adaptive Icon**：沿用 2012 舊版紅色印章風格，以高解析度向量圖重製為紅色方形印章邊框、米白紙色底（配淡藍灰細直條紋）與 2×2 排列之紅色篆刻感「機車紅單」四字。
-  - **主題配色**：以米白紙面底色（搭配細緻淡藍灰直條紋紙感）與紅色印章主色建立 Material 3 Light Theme（亦提供對應 Dark Theme），卡片維持高對比與清晰可讀性。
-  - **功能圖示**：搜尋、清單、法條與資訊等圖示全面以 Material Symbols 向量圖示重製，取代舊版低解析度點陣小圖示。
+- **測試分發管道**：測試版建置（APK／AAB）透過 **Firebase App Distribution** 進行外部分發供測試者安裝測試；正式對外發布仍維持 **Google Play（Play App Signing）** 流程。
+- **與 App 程式碼之關係**：目前本專案內無 `google-services.json` 設定檔，亦未啟用任何 Firebase SDK 依賴；Firebase App Distribution 僅作為外部測試版分發管道，不需在 App 內整合 Firebase SDK。
+
+## 視覺、原版 Icon 與啟動畫面（SplashScreen）
+
+- **Launcher Icon（直接沿用 2012 原始印章圖）**：
+  - 方形 `ic_launcher`、圓形 `ic_launcher_round` 及首頁標頭識別印章，皆直接使用 2012 原始印章圖檔 `app/src/main/res/drawable-nodpi/ic_launcher_original.png` 作為唯一來源，**未重繪四字、未使用系統字體**。
+  - **圓形圖示 (`ic_launcher_round`)**：背景採用原圖印章內底取樣之淺粉色 `#F3D1D0`（`@color/seal_pink_background`），於 `108dp × 108dp` Adaptive Icon 畫布中央置入 `46dp × 46dp` 完整方形原印章（四邊各縮排 `31dp`，方形對角線 `65.05dp ≤ 66dp` 官方安全區），外圈維持均勻淺粉留白、紅框不觸及圓邊；`mdpi`～`xxxhdpi` 5 種密度之舊版 `ic_launcher_round.png` 亦依相同比例產出。
+- **啟動畫面（AndroidX SplashScreen API）**：
+  - 採用官方 `androidx.core:core-splashscreen`（1.2.0），啟動主題為 `Theme.ScooterTicket.Starting`（繼承 `Theme.SplashScreen`），並於 `MainActivity.onCreate()` 呼叫 `installSplashScreen()`（無自訂 Splash Activity、無人為延遲）。
+  - 啟動背景為淺粉色 `#F3D1D0`，中央啟動圖示 `ic_splash_seal.xml` 於 `288dp × 288dp` 畫布中央置入 `104dp × 104dp` 原始印章圖（四邊各縮排 `92dp`，對角線 `147.08dp < 160dp` Android 12+ 圓形遮罩安全區）。
+- **App 主題與功能圖示**：
+  - 介面配色以米白紙面底色（搭配細緻淡藍灰直條紋紙感）與紅色印章主色建立 Material 3 Light Theme（亦提供對應 Dark Theme），卡片維持高對比與清晰可讀性。
+  - 搜尋、清單、法條與資訊等功能圖示全面採用 Material Symbols 向量圖示，取代舊版低解析度點陣小圖示。
 
 ## 功能特色
 
-- **罰則查詢（98 筆全本地內建）**：
-  - 首屏顯示違規清單（名稱、法條、分類、編號與金額摘要），點選進入詳情檢視完整「現行金額說明」、「備註與附帶處分」、「與 2012 舊版差異」及「來源條文」。
+- **三大運具罰則查詢（共 123 筆全本地內建：機車 98 筆、汽車 16 筆、行人 9 筆）**：
+  - 罰則查詢頁頂部提供「**機車／汽車／行人**」運具切換（預設機車），切換後清單、筆數、子分類 chips 與關鍵字搜尋皆僅作用於當前運具。
+  - 首屏顯示違規清單（名稱、法條、分類、編號、金額摘要，汽車與行人項目並於列表顯示官方來源與查核日期），點選進入詳情頁檢視完整「現行金額說明」、「備註與附帶處分」、「與 2012 舊版差異」（若有）及「來源條文與官方依據」（汽車與行人並提供可外開之全國法規資料庫單條連結與查核日期）。
   - 標示「待確認」之條目完整保留原文並加上提醒標記。
-  - 支援多欄位即時關鍵字搜尋（比對違規名稱、法條、現行金額說明、備註、編號、與 2012 差異與來源條文）。
-  - 支援 8 大機車常見分類快速篩選：`牌照行照`、`駕照無照`、`酒駕毒駕`、`行駛號誌`、`裝備與快道`、`超速危駕稽查`、`停車臨停`、`改裝噪音保險`。
+  - 支援多欄位即時關鍵字搜尋（比對違規名稱、法條、現行金額說明、備註、編號、與 2012 差異、來源條文與官方來源網址）。
+  - 支援依運具動態顯示對應子分類 chips：
+    - **機車（8 類，98 筆）**：`牌照行照`、`駕照無照`、`酒駕毒駕`、`行駛號誌`、`裝備與快道`、`超速危駕稽查`、`停車臨停`、`改裝噪音保險`。
+    - **汽車（6 類，16 筆）**：`駕照無照`、`酒駕毒駕`、`行駛號誌`、`裝備與快道`、`超速危駕稽查`、`停車臨停`。
+    - **行人（3 類，9 筆）**：`通行與穿越`、`平交道與安全`、`道路秩序`。
 - **注意事項**：整理現行違規記點制度（1 年內記點達 12 點吊扣駕照 2 個月、2 年內吊扣 2 次再犯吊銷駕照、道安講習折抵記點與四級逾期基準），並註明以最新法規為準。
 - **違規查詢連結**：提供一鍵按鈕以外部瀏覽器（`Intent.ACTION_VIEW`）開啟交通部公路局監理服務網（`https://www.mvdis.gov.tw/`），不使用內嵌 WebView。
-- **自適應版面與底部橫幅廣告**：採用 Material 3，手機為單欄＋底部導覽列；折疊機與平板（寬度 $\ge$ 840dp）切換為側邊導覽列＋左清單右詳情雙欄模式。底部整合 Google Mobile Ads（AdMob）Anchored Adaptive Banner，固定於底部導覽列上方（平板置於右側主內容區底部），不遮擋清單內容與導覽列。
+- **自適應版面與底部固定標準橫幅廣告**：採用 Material 3，手機為單欄＋底部導覽列；折疊機與平板（寬度 ≥ 840dp）切換為側邊導覽列＋左清單右詳情雙欄模式。底部整合 Google Mobile Ads（AdMob）**固定 320×50dp 標準橫幅廣告（`AdSize.BANNER`）**置中呈現，固定於底部導覽列上方（平板置於右側主內容區底部），載入前即以同尺寸佔位避免版面跳動，且不遮擋清單內容與導覽列。
 
 ## AdMob 廣告設定（已切換為正式 ID）
 
-專案已設定正式 Google AdMob ID：
+專案已設定正式 Google AdMob ID，橫幅規格固定為 **320×50dp 標準橫幅（`AdSize.BANNER`）** 置中顯示（已移除所有 Adaptive Banner 寫法，窄螢幕下以 `widthIn(max = 320.dp)` 防止溢出，手機與平板高度固定 50dp）：
 
 - **AdMob App ID**（`app/src/main/AndroidManifest.xml`）：`ca-app-pub-5353921907963752~7031210789`
 - **Banner 廣告單元 ID**（`app/src/main/java/com/example/ads/AdsConfig.kt`）：`ca-app-pub-5353921907963752/9214323531`
 
 ## 資料來源與更新日期
 
-- **內建原始資料檔**：`app/src/main/assets/violation-2026-draft.csv`（原封不動收錄附檔 `violation-2026-draft.csv` 全部 98 筆資料，未自行編造、刪減或修改金額數字）。
-- **法規依據**：《道路交通管理處罰條例》與《違反道路交通管理事件統一裁罰基準表》（及相關之強制汽車責任保險法、空氣污染防制法條文）。
-- **資料更新日期**：`2026-12`。
+- **機車罰則資料檔（98 筆）**：`app/src/main/assets/violation-2026-draft.csv`（原封不動收錄附檔 `violation-2026-draft.csv` 全部 98 筆資料，未自行編造、刪減或修改金額數字；資料更新日期：`2026-12`）。
+- **汽車與行人罰則資料檔（汽車 16 筆＋行人 9 筆，共 25 筆）**：`app/src/main/assets/violation-car-pedestrian-2026.csv`，逐筆核實自全國法規資料庫（`https://law.moj.gov.tw/`）現行《道路交通管理處罰條例》各條文並附官方單條連結，**查核日期：`2026-12-19`**。
+- **法規依據**：《道路交通管理處罰條例》與《違反道路交通管理事件統一裁罰基準表》（及機車資料中相關之強制汽車責任保險法、空氣污染防制法條文）。
 - **免責聲明**：本 App 資料僅供參考，實際罰鍰金額、記點與附帶處分悉以監理機關最新公告與裁決為準。
 
 ## 隱私與權限說明
 
-- **App 本身不收集任何個人資料**，罰則資料全數內建於本地，離線即可查詢。
+- **App 本身不收集任何個人資料**，三大運具共 123 筆罰則資料全數內建於本地，離線即可查詢。
 - **無登入、無定位、無自建行為分析 SDK、無第三方 API key**。
-- **含 Google AdMob 橫幅廣告**：為顯示廣告，已宣告 Google Mobile Ads SDK 所需之 `INTERNET`、`ACCESS_NETWORK_STATE` 與 `com.google.android.gms.permission.AD_ID` 權限；AdMob 可能依 Google 隱私權政策收集廣告 ID、裝置資訊與廣告互動資料。
+- **含 Google AdMob 標準橫幅廣告**：為顯示廣告，已宣告 Google Mobile Ads SDK 所需之 `INTERNET`、`ACCESS_NETWORK_STATE` 與 `com.google.android.gms.permission.AD_ID` 權限；AdMob 可能依 Google 隱私權政策收集廣告 ID、裝置資訊與廣告互動資料。
 - 聯絡信箱：`reson.teng@gmail.com`，詳見 [PRIVACY.md](PRIVACY.md)。
+
+## 待辦
+
+- [ ] **發布 `app-ads.txt` 供 AdMob 驗證（尚未完成）**：需於開發者官方網站根目錄發布 `app-ads.txt` 檔案（注意：該檔案應部署於網站根目錄，非本 App 專案 repo），建議內容行如下：
+  ```text
+  google.com, pub-5353921907963752, DIRECT, f08c47fec0942fa0
+  ```
+  發布完成後，請至 AdMob 後台確認 `app-ads.txt` 抓取與驗證狀態。
 
 ## 授權
 
