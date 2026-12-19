@@ -17,10 +17,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
 
-        <!-- TODO: 上架 Google Play 前必須將此 Google 測試 App ID 替換為正式 AdMob App ID -->
+        <!-- 正式 AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-5353921907963752~7031210789" />
 
         <activity
             android:name=".MainActivity"

@@ -2,7 +2,11 @@
 
 台灣機車交通違規罰則查詢 Android App，為 2012 年舊版「機車!紅單」（`com.minwt.reson.ticket`）以 Kotlin、Jetpack Compose 與 Material 3 重新打造之現代版本。
 
-> **上架與 Package 說明**：目前開發階段暫使用獨立 `applicationId`（`com.aistudio.scooterticket.kxmpvr`），後續正式上架 Google Play 時將改回既有 package **`com.minwt.reson.ticket`**，並沿用既有 Play App Signing 金鑰簽署更新。
+## 版本與上架資訊
+
+- **Application ID / Package**：`com.minwt.reson.ticket`
+- **Version**：`versionCode = 3` / `versionName = "2.0"`
+- **簽署與上架流程**：沿用既有 Google Play App 之 upload key 與 Play App Signing 流程上傳更新。
 
 ## 視覺與素材沿革
 
@@ -22,12 +26,12 @@
 - **違規查詢連結**：提供一鍵按鈕以外部瀏覽器（`Intent.ACTION_VIEW`）開啟交通部公路局監理服務網（`https://www.mvdis.gov.tw/`），不使用內嵌 WebView。
 - **自適應版面與底部橫幅廣告**：採用 Material 3，手機為單欄＋底部導覽列；折疊機與平板（寬度 $\ge$ 840dp）切換為側邊導覽列＋左清單右詳情雙欄模式。底部整合 Google Mobile Ads（AdMob）Anchored Adaptive Banner，固定於底部導覽列上方（平板置於右側主內容區底部），不遮擋清單內容與導覽列。
 
-## AdMob 廣告設定（上架前必讀）
+## AdMob 廣告設定（已切換為正式 ID）
 
-目前專案內建為 **Google 官方測試廣告 ID**，僅供開發與測試使用；**正式上架 Google Play 前，必須替換為正式 AdMob App ID 與廣告單元 ID**（共需修改以下兩處）：
+專案已設定正式 Google AdMob ID：
 
-1. **`app/src/main/AndroidManifest.xml`**：將 `com.google.android.gms.ads.APPLICATION_ID` 由測試 ID（`ca-app-pub-3940256099942544~3347511713`）換成正式 AdMob App ID。
-2. **`app/src/main/java/com/example/ads/AdsConfig.kt`**：將 `BANNER_AD_UNIT_ID` 由測試 ID（`ca-app-pub-3940256099942544/6300978111`）換成正式 AdMob 橫幅廣告單元 ID。
+- **AdMob App ID**（`app/src/main/AndroidManifest.xml`）：`ca-app-pub-5353921907963752~7031210789`
+- **Banner 廣告單元 ID**（`app/src/main/java/com/example/ads/AdsConfig.kt`）：`ca-app-pub-5353921907963752/9214323531`
 
 ## 資料來源與更新日期
 

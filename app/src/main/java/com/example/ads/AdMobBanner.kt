@@ -44,7 +44,7 @@ fun AdMobBanner(modifier: Modifier = Modifier) {
           contentAlignment = Alignment.Center,
         ) {
           Text(
-            text = "AdMob Adaptive Banner（測試廣告預覽）",
+            text = "AdMob Adaptive Banner（預覽）",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
