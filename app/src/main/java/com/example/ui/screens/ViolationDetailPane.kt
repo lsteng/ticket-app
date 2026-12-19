@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
@@ -34,6 +37,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -43,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -119,6 +124,11 @@ fun ViolationDetailPane(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
           ) {
+            MetaPill(
+              text = item.transportMode.displayName,
+              containerColor = MaterialTheme.colorScheme.primary,
+              contentColor = MaterialTheme.colorScheme.onPrimary,
+            )
             MetaPill(
               text = item.category.displayName,
               containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -248,23 +258,97 @@ fun ViolationDetailPane(
         )
       }
 
-      // Source Law (Verbatim, shown when non-empty)
-      if (item.sourceLaw.isNotBlank()) {
-        DetailSectionCard(
-          title = stringResource(R.string.label_source_law),
-          body = item.sourceLaw,
-          icon = Icons.Filled.MenuBook,
-          containerColor = MaterialTheme.colorScheme.surface,
-          accentColor = MaterialTheme.colorScheme.secondary,
-          borderColor = MaterialTheme.colorScheme.outlineVariant,
-          emphasizeBody = false,
-          testTag = "detail_source_law_card",
+      // Source Law & Official Reference (shown when non-empty)
+      if (item.sourceLaw.isNotBlank() || item.officialSourceUrl.isNotBlank()) {
+        SourceLawSectionCard(
+          sourceLaw = item.sourceLaw,
+          officialSourceUrl = item.officialSourceUrl,
+          verifiedDate = item.verifiedDate,
         )
       }
 
       // Disclaimer Footer
       DataDisclaimerCard()
       Spacer(modifier = Modifier.height(16.dp))
+    }
+  }
+}
+
+@Composable
+private fun SourceLawSectionCard(
+  sourceLaw: String,
+  officialSourceUrl: String,
+  verifiedDate: String,
+) {
+  val context = LocalContext.current
+
+  Card(
+    modifier = Modifier.fillMaxWidth().testTag("detail_source_law_card"),
+    shape = MaterialTheme.shapes.medium,
+    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+  ) {
+    Column(
+      modifier = Modifier.padding(16.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        Icon(
+          imageVector = Icons.Filled.MenuBook,
+          contentDescription = null,
+          tint = MaterialTheme.colorScheme.secondary,
+          modifier = Modifier.size(19.dp),
+        )
+        Text(
+          text = stringResource(R.string.label_source_law),
+          style = MaterialTheme.typography.titleSmall,
+          color = MaterialTheme.colorScheme.secondary,
+        )
+      }
+
+      if (sourceLaw.isNotBlank()) {
+        Text(
+          text = sourceLaw,
+          style = MaterialTheme.typography.bodyMedium,
+          color = MaterialTheme.colorScheme.onSurface,
+        )
+      }
+
+      if (verifiedDate.isNotBlank()) {
+        Text(
+          text = stringResource(R.string.label_verified_date, verifiedDate),
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      }
+
+      if (officialSourceUrl.isNotBlank()) {
+        Text(
+          text = stringResource(R.string.label_official_source_url, officialSourceUrl),
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(
+          onClick = {
+            runCatching {
+              val intent = Intent(Intent.ACTION_VIEW, Uri.parse(officialSourceUrl))
+              context.startActivity(intent)
+            }
+          },
+          modifier = Modifier.padding(top = 4.dp).testTag("detail_open_source_url_button"),
+        ) {
+          Icon(
+            imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+            contentDescription = null,
+            modifier = Modifier.size(16.dp),
+          )
+          Spacer(modifier = Modifier.size(6.dp))
+          Text(text = stringResource(R.string.open_official_source))
+        }
+      }
     }
   }
 }

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar" />
+
+    <style name="Theme.ScooterTicket.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/seal_pink_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_seal</item>
+        <item name="postSplashScreenTheme">@style/Theme.MyApplication</item>
+    </style>
 </resources>

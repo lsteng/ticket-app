@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      Original Icon-512.png centered at 46dp x 46dp inside 108dp adaptive canvas (31dp inset per side).
+      Square diagonal = 46 * sqrt(2) = 65.05dp <= 66dp adaptive safe zone, leaving ~3.47dp clean
+      #F3D1D0 pink breathing space at all 4 corners inside the 72dp circular mask.
+    -->
+    <item
+        android:width="46dp"
+        android:height="46dp"
+        android:drawable="@drawable/ic_launcher_original"
+        android:gravity="center" />
+</layer-list>

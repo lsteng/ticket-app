@@ -29,16 +29,21 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DirectionsCar
+import androidx.compose.material.icons.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.FilterAltOff
 import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SearchOff
+import androidx.compose.material.icons.filled.TwoWheeler
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -46,6 +51,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -62,17 +70,24 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.TransportMode
 import com.example.data.ViolationCategory
 import com.example.data.ViolationItem
 import com.example.ui.ViolationLoadState
 import com.example.ui.ViolationUiState
 
-private val QUICK_SEARCH_KEYWORDS = listOf("酒駕", "安全帽", "無照", "闖紅燈", "併排", "待確認")
+private fun quickSearchKeywordsFor(mode: TransportMode): List<String> =
+  when (mode) {
+    TransportMode.MOTORCYCLE -> listOf("酒駕", "安全帽", "無照", "闖紅燈", "併排", "待確認")
+    TransportMode.CAR -> listOf("酒駕", "安全帶", "超速", "闖紅燈", "無照", "未禮讓")
+    TransportMode.PEDESTRIAN -> listOf("穿越", "紅燈", "人行道", "平交道", "奔跑", "寵物")
+  }
 
 @Composable
 fun ViolationsScreen(
   uiState: ViolationUiState,
   isDualPane: Boolean,
+  onTransportModeSelect: (TransportMode) -> Unit,
   onSearchQueryChange: (String) -> Unit,
   onCategorySelect: (ViolationCategory?) -> Unit,
   onResetFilters: () -> Unit,
@@ -104,6 +119,7 @@ fun ViolationsScreen(
           ViolationsListPane(
             uiState = uiState,
             highlightedCode = (uiState.selectedViolation ?: uiState.filteredViolations.firstOrNull())?.code,
+            onTransportModeSelect = onTransportModeSelect,
             onSearchQueryChange = onSearchQueryChange,
             onCategorySelect = onCategorySelect,
             onResetFilters = onResetFilters,
@@ -156,6 +172,7 @@ fun ViolationsScreen(
           ViolationsListPane(
             uiState = uiState,
             highlightedCode = null,
+            onTransportModeSelect = onTransportModeSelect,
             onSearchQueryChange = onSearchQueryChange,
             onCategorySelect = onCategorySelect,
             onResetFilters = onResetFilters,
@@ -168,11 +185,12 @@ fun ViolationsScreen(
   }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun ViolationsListPane(
   uiState: ViolationUiState,
   highlightedCode: String?,
+  onTransportModeSelect: (TransportMode) -> Unit,
   onSearchQueryChange: (String) -> Unit,
   onCategorySelect: (ViolationCategory?) -> Unit,
   onResetFilters: () -> Unit,
@@ -181,6 +199,13 @@ private fun ViolationsListPane(
 ) {
   val focusManager = LocalFocusManager.current
   val hasActiveFilter = uiState.searchQuery.isNotBlank() || uiState.selectedCategory != null
+  val activeMode = uiState.selectedTransportMode
+  val searchPlaceholderRes =
+    when (activeMode) {
+      TransportMode.MOTORCYCLE -> R.string.search_placeholder
+      TransportMode.CAR -> R.string.search_placeholder_car
+      TransportMode.PEDESTRIAN -> R.string.search_placeholder_pedestrian
+    }
 
   Column(modifier = modifier.fillMaxSize()) {
     // Compact Brand Header
@@ -213,11 +238,16 @@ private fun ViolationsListPane(
               if (hasActiveFilter) {
                 stringResource(
                   R.string.result_count_filtered,
+                  activeMode.displayName,
                   uiState.filteredViolations.size,
-                  uiState.allViolations.size,
+                  uiState.currentModeViolations.size,
                 )
               } else {
-                stringResource(R.string.result_count_all, uiState.allViolations.size)
+                stringResource(
+                  R.string.result_count_all,
+                  activeMode.displayName,
+                  uiState.currentModeViolations.size,
+                )
               },
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -247,17 +277,65 @@ private fun ViolationsListPane(
       }
     }
 
+    // Transport Mode Switcher (機車 / 汽車 / 行人)
+    SingleChoiceSegmentedButtonRow(
+      modifier =
+        Modifier.fillMaxWidth()
+          .padding(horizontal = 16.dp, vertical = 4.dp)
+          .testTag("transport_mode_switcher"),
+    ) {
+      TransportMode.entries.forEachIndexed { index, mode ->
+        val selected = mode == activeMode
+        val modeCount = uiState.transportModeCounts[mode] ?: 0
+        val modeIcon =
+          when (mode) {
+            TransportMode.MOTORCYCLE -> Icons.Filled.TwoWheeler
+            TransportMode.CAR -> Icons.Filled.DirectionsCar
+            TransportMode.PEDESTRIAN -> Icons.Filled.DirectionsWalk
+          }
+        SegmentedButton(
+          selected = selected,
+          onClick = { onTransportModeSelect(mode) },
+          shape = SegmentedButtonDefaults.itemShape(index = index, count = TransportMode.entries.size),
+          icon = {
+            Icon(
+              imageVector = modeIcon,
+              contentDescription = null,
+              modifier = Modifier.size(18.dp),
+            )
+          },
+          colors =
+            SegmentedButtonDefaults.colors(
+              activeContainerColor = MaterialTheme.colorScheme.primary,
+              activeContentColor = MaterialTheme.colorScheme.onPrimary,
+              inactiveContainerColor = MaterialTheme.colorScheme.surface,
+              inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+              activeBorderColor = MaterialTheme.colorScheme.primary,
+              inactiveBorderColor = MaterialTheme.colorScheme.outlineVariant,
+            ),
+          modifier = Modifier.testTag("transport_mode_${mode.name.lowercase()}"),
+        ) {
+          Text(
+            text = "${mode.displayName} $modeCount",
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.labelLarge,
+          )
+        }
+      }
+    }
+
     // Search Input
     OutlinedTextField(
       value = uiState.searchQuery,
       onValueChange = onSearchQueryChange,
       modifier =
         Modifier.fillMaxWidth()
-          .padding(horizontal = 16.dp, vertical = 6.dp)
+          .padding(horizontal = 16.dp, vertical = 4.dp)
           .testTag("violation_search_input"),
       placeholder = {
         Text(
-          text = stringResource(R.string.search_placeholder),
+          text = stringResource(searchPlaceholderRes),
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
           style = MaterialTheme.typography.bodyMedium,
@@ -296,7 +374,7 @@ private fun ViolationsListPane(
       keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
     )
 
-    // Category Filter Chips
+    // Category Filter Chips (scoped to active transport mode)
     LazyRow(
       modifier = Modifier.fillMaxWidth(),
       contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
@@ -307,7 +385,7 @@ private fun ViolationsListPane(
           selected = uiState.selectedCategory == null,
           onClick = { onCategorySelect(null) },
           label = {
-            Text("${stringResource(R.string.category_all)} ${uiState.allViolations.size}")
+            Text("${stringResource(R.string.category_all)} ${uiState.currentModeViolations.size}")
           },
           colors =
             FilterChipDefaults.filterChipColors(
@@ -317,7 +395,7 @@ private fun ViolationsListPane(
           modifier = Modifier.testTag("category_chip_all"),
         )
       }
-      items(ViolationCategory.entries, key = { it.name }) { category ->
+      items(uiState.availableCategories, key = { it.name }) { category ->
         val count = uiState.categoryCounts[category] ?: 0
         FilterChip(
           selected = uiState.selectedCategory == category,
@@ -363,7 +441,7 @@ private fun ViolationsListPane(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
           ) {
-            QUICK_SEARCH_KEYWORDS.forEach { keyword ->
+            quickSearchKeywordsFor(activeMode).forEach { keyword ->
               AssistChip(
                 onClick = {
                   onCategorySelect(null)
@@ -422,7 +500,8 @@ private fun ViolationListCard(
     when {
       item.isPendingConfirmation -> MaterialTheme.colorScheme.tertiary
       item.category == ViolationCategory.DUI_DRUGS ||
-        item.category == ViolationCategory.SPEED_DANGER_POLICE -> MaterialTheme.colorScheme.primary
+        item.category == ViolationCategory.SPEED_DANGER_POLICE ||
+        item.category == ViolationCategory.PEDESTRIAN_SAFETY -> MaterialTheme.colorScheme.primary
       else -> MaterialTheme.colorScheme.secondary
     }
 
@@ -519,6 +598,28 @@ private fun ViolationListCard(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )
+        }
+
+        // Official source caption for car/pedestrian items
+        if (item.officialSourceUrl.isNotBlank() && item.verifiedDate.isNotBlank()) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+          ) {
+            Icon(
+              imageVector = Icons.Filled.MenuBook,
+              contentDescription = null,
+              tint = MaterialTheme.colorScheme.outline,
+              modifier = Modifier.size(13.dp),
+            )
+            Text(
+              text = stringResource(R.string.source_list_caption, item.verifiedDate),
+              style = MaterialTheme.typography.labelSmall,
+              color = MaterialTheme.colorScheme.outline,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+            )
+          }
         }
 
         // Fine summary row

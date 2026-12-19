@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Sampled from original Icon-512.png inner light pink (#F3D1D0) -->
+    <solid android:color="@color/seal_pink_background" />
+</shape>

@@ -3,6 +3,7 @@ package com.example.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.data.TransportMode
 import com.example.data.ViolationCategory
 import com.example.data.ViolationItem
 import com.example.data.ViolationRepository
@@ -29,8 +30,12 @@ sealed interface ViolationLoadState {
 data class ViolationUiState(
   val loadState: ViolationLoadState = ViolationLoadState.Loading,
   val activeTab: MainTab = MainTab.VIOLATIONS,
+  val selectedTransportMode: TransportMode = TransportMode.MOTORCYCLE,
   val allViolations: List<ViolationItem> = emptyList(),
+  val currentModeViolations: List<ViolationItem> = emptyList(),
   val filteredViolations: List<ViolationItem> = emptyList(),
+  val transportModeCounts: Map<TransportMode, Int> = emptyMap(),
+  val availableCategories: List<ViolationCategory> = emptyList(),
   val categoryCounts: Map<ViolationCategory, Int> = emptyMap(),
   val searchQuery: String = "",
   val selectedCategory: ViolationCategory? = null,
@@ -49,12 +54,18 @@ class ViolationViewModel(private val repository: ViolationRepository) : ViewMode
     viewModelScope.launch {
       try {
         val items = repository.loadViolations()
-        val counts = items.groupingBy { it.category }.eachCount()
+        val modeCounts = items.groupingBy { it.transportMode }.eachCount()
         _uiState.update { state ->
+          val modeItems = items.filter { it.transportMode == state.selectedTransportMode }
+          val counts = modeItems.groupingBy { it.category }.eachCount()
+          val categories = ViolationCategory.entries.filter { (counts[it] ?: 0) > 0 }
           state.copy(
             loadState = ViolationLoadState.Ready,
             allViolations = items,
-            filteredViolations = items,
+            currentModeViolations = modeItems,
+            filteredViolations = applyFilters(modeItems, state.searchQuery, state.selectedCategory),
+            transportModeCounts = modeCounts,
+            availableCategories = categories,
             categoryCounts = counts,
           )
         }
@@ -72,9 +83,28 @@ class ViolationViewModel(private val repository: ViolationRepository) : ViewMode
     _uiState.update { it.copy(activeTab = tab) }
   }
 
+  fun selectTransportMode(mode: TransportMode) {
+    _uiState.update { state ->
+      if (state.selectedTransportMode == mode) return@update state
+      val modeItems = state.allViolations.filter { it.transportMode == mode }
+      val counts = modeItems.groupingBy { it.category }.eachCount()
+      val categories = ViolationCategory.entries.filter { (counts[it] ?: 0) > 0 }
+      val filtered = applyFilters(modeItems, state.searchQuery, null)
+      state.copy(
+        selectedTransportMode = mode,
+        currentModeViolations = modeItems,
+        availableCategories = categories,
+        categoryCounts = counts,
+        selectedCategory = null,
+        selectedViolation = null,
+        filteredViolations = filtered,
+      )
+    }
+  }
+
   fun updateSearchQuery(query: String) {
     _uiState.update { state ->
-      val filtered = applyFilters(state.allViolations, query, state.selectedCategory)
+      val filtered = applyFilters(state.currentModeViolations, query, state.selectedCategory)
       state.copy(
         searchQuery = query,
         filteredViolations = filtered,
@@ -85,7 +115,7 @@ class ViolationViewModel(private val repository: ViolationRepository) : ViewMode
   fun selectCategory(category: ViolationCategory?) {
     _uiState.update { state ->
       val nextCategory = if (state.selectedCategory == category) null else category
-      val filtered = applyFilters(state.allViolations, state.searchQuery, nextCategory)
+      val filtered = applyFilters(state.currentModeViolations, state.searchQuery, nextCategory)
       state.copy(
         selectedCategory = nextCategory,
         filteredViolations = filtered,
@@ -98,7 +128,7 @@ class ViolationViewModel(private val repository: ViolationRepository) : ViewMode
       state.copy(
         searchQuery = "",
         selectedCategory = null,
-        filteredViolations = state.allViolations,
+        filteredViolations = state.currentModeViolations,
       )
     }
   }

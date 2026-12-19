@@ -77,6 +77,64 @@ object ViolationCsvParser {
         fineSummary = extractFineSummary(fineDescription),
         isPendingConfirmation = isPending,
         hasPointsPenalty = hasPoints,
+        transportMode = TransportMode.MOTORCYCLE,
+      )
+    }
+  }
+
+  /**
+   * 解析汽車與行人擴充罰則 CSV：
+   * 欄位為 運具,編號,分類,違規名稱,法條,現行金額說明,金額摘要,備註,來源條文,官方來源連結,查核日期
+   */
+  fun parseExtended(csvContent: String): List<ViolationItem> {
+    val cleanContent = csvContent.removePrefix("\uFEFF")
+    val rows = parseRfc4180Rows(cleanContent)
+    if (rows.isEmpty()) return emptyList()
+
+    return rows.drop(1).mapNotNull { fields ->
+      if (fields.size < 11) return@mapNotNull null
+      val modeKey = fields[0].trim()
+      val code = fields[1].trim()
+      if (modeKey.isEmpty() || code.isEmpty()) return@mapNotNull null
+
+      val mode = TransportMode.valueOf(modeKey)
+      val category = ViolationCategory.valueOf(fields[2].trim())
+      val name = fields[3].trim()
+      val law = fields[4].trim()
+      val fineDescription = fields[5].trim()
+      val fineSummary = fields[6].trim().ifEmpty { extractFineSummary(fineDescription) }
+      val remark = fields[7].trim()
+      val sourceLaw = fields[8].trim()
+      val officialSourceUrl = fields[9].trim()
+      val verifiedDate = fields[10].trim()
+
+      val isPending =
+        fineDescription.contains("待確認") ||
+          law.contains("待確認") ||
+          remark.contains("待確認")
+
+      val hasPoints =
+        remark.contains("記違規點數") ||
+          remark.contains("記1點") ||
+          remark.contains("記2點") ||
+          remark.contains("記3點") ||
+          remark.contains("記點")
+
+      ViolationItem(
+        code = code,
+        name = name,
+        law = law,
+        fineDescription = fineDescription,
+        remark = remark,
+        diffFrom2012 = "",
+        sourceLaw = sourceLaw,
+        category = category,
+        fineSummary = fineSummary,
+        isPendingConfirmation = isPending,
+        hasPointsPenalty = hasPoints,
+        transportMode = mode,
+        officialSourceUrl = officialSourceUrl,
+        verifiedDate = verifiedDate,
       )
     }
   }

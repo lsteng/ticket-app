@@ -1,11 +1,10 @@
 package com.example.ads
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -15,6 +14,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
@@ -24,9 +24,13 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 
+private val STANDARD_BANNER_WIDTH = 320.dp
+private val STANDARD_BANNER_HEIGHT = 50.dp
+
 /**
- * 底部固定自適應橫幅廣告位（Google Mobile Ads Anchored Adaptive Banner）。
- * 置於底部導覽列上方（或平板右側主內容區底部），不遮擋清單內容與導覽操作。
+ * 底部固定標準橫幅廣告位（Google Mobile Ads Standard Banner，固定 320×50dp）。
+ * 置於底部導覽列上方（或平板右側主內容區底部），載入前即固定佔位 50dp 高、最大 320dp 寬置中，
+ * 避免載入前後版面跳動，且在窄螢幕上不溢出。
  */
 @Composable
 fun AdMobBanner(modifier: Modifier = Modifier) {
@@ -38,33 +42,32 @@ fun AdMobBanner(modifier: Modifier = Modifier) {
   ) {
     Column(modifier = Modifier.fillMaxWidth()) {
       HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-      if (isPreview) {
-        Box(
-          modifier = Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 16.dp),
-          contentAlignment = Alignment.Center,
-        ) {
-          Text(
-            text = "AdMob Adaptive Banner（預覽）",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-          )
-        }
-      } else {
-        BoxWithConstraints(
-          modifier = Modifier.fillMaxWidth(),
-          contentAlignment = Alignment.Center,
-        ) {
+      Box(
+        modifier = Modifier.fillMaxWidth().height(STANDARD_BANNER_HEIGHT),
+        contentAlignment = Alignment.Center,
+      ) {
+        if (isPreview) {
+          Box(
+            modifier =
+              Modifier.widthIn(max = STANDARD_BANNER_WIDTH)
+                .fillMaxWidth()
+                .height(STANDARD_BANNER_HEIGHT)
+                .clipToBounds(),
+            contentAlignment = Alignment.Center,
+          ) {
+            Text(
+              text = "AdMob Standard Banner 320×50（預覽）",
+              style = MaterialTheme.typography.labelMedium,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+        } else {
           val context = LocalContext.current
-          val adWidthDp = maxWidth.value.toInt().coerceAtLeast(320)
-          val adSize =
-            remember(adWidthDp) {
-              AdSize.getLargeAnchoredAdaptiveBannerAdSize(context, adWidthDp)
-            }
           val adView =
-            remember(adSize) {
+            remember(context) {
               AdView(context).apply {
                 adUnitId = AdsConfig.BANNER_AD_UNIT_ID
-                setAdSize(adSize)
+                setAdSize(AdSize.BANNER)
                 loadAd(AdRequest.Builder().build())
               }
             }
@@ -77,7 +80,12 @@ fun AdMobBanner(modifier: Modifier = Modifier) {
 
           AndroidView(
             factory = { adView },
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+              Modifier.widthIn(max = STANDARD_BANNER_WIDTH)
+                .fillMaxWidth()
+                .height(STANDARD_BANNER_HEIGHT)
+                .clipToBounds()
+                .testTag("admob_standard_banner_view"),
           )
         }
       }

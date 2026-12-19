@@ -11,16 +11,19 @@
 
     <!-- Violations list & search -->
     <string name="search_placeholder">搜尋違規名稱、法條、金額或備註（如：酒駕、安全帽、無照）</string>
+    <string name="search_placeholder_car">搜尋汽車違規名稱、法條或金額（如：超速、安全帶、酒駕、未禮讓）</string>
+    <string name="search_placeholder_pedestrian">搜尋行人違規名稱、法條或金額（如：穿越、紅燈、人行道、平交道）</string>
     <string name="search_clear_cd">清除搜尋關鍵字</string>
     <string name="category_all">全部</string>
-    <string name="result_count_all">共 %1$d 筆罰則</string>
-    <string name="result_count_filtered">顯示 %1$d / %2$d 筆</string>
+    <string name="result_count_all">%1$s · 共 %2$d 筆罰則</string>
+    <string name="result_count_filtered">%1$s · 顯示 %2$d / %3$d 筆</string>
     <string name="empty_search_title">找不到符合的違規項目</string>
     <string name="empty_search_subtitle">試試其他關鍵字，或切換分類篩選條件</string>
     <string name="reset_filters">重設篩選</string>
     <string name="badge_pending_confirm">待確認</string>
     <string name="badge_points">記點</string>
     <string name="select_violation_prompt">請由左側清單點選任一違規項目，檢視完整裁罰金額、附帶處分與條文依據。</string>
+    <string name="source_list_caption">全國法規資料庫（law.moj.gov.tw）· 查核 %1$s</string>
 
     <!-- Violation detail -->
     <string name="detail_title">罰則詳情</string>
@@ -31,7 +34,10 @@
     <string name="label_fine_full">現行金額說明</string>
     <string name="label_remark">備註與附帶處分</string>
     <string name="label_diff_2012">與 2012 舊版差異</string>
-    <string name="label_source_law">來源條文</string>
+    <string name="label_source_law">來源條文與官方依據</string>
+    <string name="label_official_source_url">官方來源：%1$s</string>
+    <string name="label_verified_date">查核日期：%1$s</string>
+    <string name="open_official_source">開啟官方條文連結</string>
     <string name="pending_confirm_notice">本項目含有「待確認」標記，條文或部分級距仍待複查，實際裁罰請以監理機關最新公告與裁決為準。</string>
 
     <!-- Notices tab -->

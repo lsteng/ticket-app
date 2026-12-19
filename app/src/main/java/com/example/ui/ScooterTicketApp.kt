@@ -101,7 +101,7 @@ fun ScooterTicketApp(viewModel: ViolationViewModel) {
       bottomBar = {
         if (!isExpanded) {
           Column(modifier = Modifier.fillMaxWidth()) {
-            // Anchored Adaptive Banner 固定於底部導覽列上方（詳情頁則貼合手勢列上方），不遮擋內容與導覽
+            // 標準橫幅廣告（320×50dp）固定於底部導覽列上方（詳情頁則貼合手勢列上方），不遮擋內容與導覽
             AdMobBanner(
               modifier =
                 if (showBottomNav) {
@@ -204,6 +204,7 @@ private fun MainTabContent(
       ViolationsScreen(
         uiState = uiState,
         isDualPane = isDualPane,
+        onTransportModeSelect = viewModel::selectTransportMode,
         onSearchQueryChange = viewModel::updateSearchQuery,
         onCategorySelect = viewModel::selectCategory,
         onResetFilters = viewModel::resetFilters,

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      Android 12+ SplashScreen icon canvas is 288dp x 288dp with a 160dp circular mask (r = 80dp).
+      Centering original Icon-512.png at 104dp x 104dp (92dp inset per side) gives a diagonal of
+      104 * sqrt(2) = 147.08dp < 160dp, preserving full square red seal with ~6.46dp clean pink margin.
+    -->
+    <item
+        android:width="288dp"
+        android:height="288dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+    <item
+        android:width="104dp"
+        android:height="104dp"
+        android:drawable="@drawable/ic_launcher_original"
+        android:gravity="center" />
+</layer-list>
