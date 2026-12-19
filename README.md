@@ -1,7 +1,6 @@
 # 機車!紅單（2026 重做版）
 
 台灣交通違規罰則查詢 Android App，涵蓋**機車、汽車、行人**三大運具／用路人類別（共 123 筆本地罰則資料），為 2012 年舊版「機車!紅單」（`com.minwt.reson.ticket`）以 Kotlin、Jetpack Compose 與 Material 3 重新打造之現代版本。
-
 ## 版本與上架資訊
 
 - **Application ID / Package**：`com.minwt.reson.ticket`
@@ -39,7 +38,6 @@
 ## AdMob 廣告設定（已切換為正式 ID）
 
 專案已設定正式 Google AdMob ID，橫幅規格固定為 **320×50dp 標準橫幅（`AdSize.BANNER`）** 置中顯示（已移除所有 Adaptive Banner 寫法，窄螢幕下以 `widthIn(max = 320.dp)` 防止溢出，手機與平板高度固定 50dp；僅於載入成功後才顯示版位，未載入或失敗時不佔空白）：
-
 - **AdMob App ID**（`app/src/main/AndroidManifest.xml`）：`ca-app-pub-5353921907963752~7031210789`
 - **Banner 廣告單元 ID**（`app/src/main/java/com/example/ads/AdsConfig.kt`）：`ca-app-pub-5353921907963752/9214323531`
 
@@ -68,3 +66,14 @@
 ## 授權
 
 本專案採用 MIT License，詳見 [LICENSE](LICENSE)。
+
+## App 的由來（梅問題教學網原始介紹）
+
+「機車!紅單」最初於 2012 年由梅問題教學網與鄧教授合作推出。起因是一次機車違規被開紅單後，單上未直接顯示應繳金額，網路上查到的說法也不一致，因此將公開罰則資訊整理成手機速查工具，讓收到紅單的人能更快確認金額、違規事項與記點。
+
+原始介紹中的使用方式延續至今：先依機車、汽車或行人類別瀏覽清單，也可依紅單載明的法條搜尋（例如輸入「53」），再點選對應項目查看金額說明、備註、附帶處分與記點注意事項；個人違規與未繳紀錄則可前往交通部公路局監理服務網查詢。
+
+- **原始介紹（2012，梅問題教學網）**：[【梅APP】罰單速查「機車!紅單」(Android)](https://www.minwt.com/mobile/android/5101.html)
+- **2026 重做版說明頁**：https://lsteng.github.io/ticket-app/
+
+> 本 App 資料僅供參考，實際罰鍰金額、記點與附帶處分，悉以監理機關最新公告、裁決書與主管機關認定為準。
