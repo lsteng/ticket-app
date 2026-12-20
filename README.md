@@ -1,12 +1,12 @@
 # 機車!紅單（2026 重做版）
 
 台灣交通違規罰則查詢 Android App，涵蓋**機車、汽車、行人**三大運具／用路人類別（共 123 筆本地罰則資料），為 2012 年舊版「機車!紅單」（`com.minwt.reson.ticket`）以 Kotlin、Jetpack Compose 與 Material 3 重新打造之現代版本。
-## 版本與上架資訊
+## 應用程式識別資訊
 
 - **Application ID / Package**：`com.minwt.reson.ticket`
-- **Version**：`versionCode = 3` / `versionName = "2.0"`
+- **Google Play**：[商店連結](https://play.google.com/store/apps/details?id=com.minwt.reson.ticket)
 - **官方網站**：https://www.minwt.com/mobile/android/5101.html
-- **簽署與上架流程**：正式簽署金鑰已匯入 Play App Signing 由 Google 代管；本地上傳使用新 upload key（alias `upload`，keystore 不進 repo，路徑與密碼透過環境變數 `KEYSTORE_PATH`、`STORE_PASSWORD`、`KEY_PASSWORD` 提供）；upload key 若遺失可向 Google 申請重設。
+- **簽署流程**：正式簽署金鑰已匯入 Play App Signing 由 Google 代管；本地上傳使用新 upload key（alias `upload`，keystore 不進 repo，路徑與密碼透過環境變數 `KEYSTORE_PATH`、`STORE_PASSWORD`、`KEY_PASSWORD` 提供）；upload key 若遺失可向 Google 申請重設。
 
 ## 視覺、原版 Icon 與啟動畫面（SplashScreen）
 
