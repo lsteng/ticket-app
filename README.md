@@ -9,6 +9,7 @@
 原始介紹中的使用方式延續至今：先依機車、汽車或行人類別瀏覽清單，也可依紅單載明的法條搜尋（例如輸入「53」），再點選對應項目查看金額說明、備註、附帶處分與記點注意事項；個人違規與未繳紀錄則可前往交通部公路局監理服務網查詢。
 
 - **原始介紹（2012，梅問題教學網）**：[【梅APP】罰單速查「機車!紅單」(Android)](https://www.minwt.com/mobile/android/5101.html)
+- **Google Play**：[商店連結](https://play.google.com/store/apps/details?id=com.minwt.reson.ticket)
 
 ## 功能特色
 
@@ -42,7 +43,6 @@
 ## 應用程式識別資訊
 
 - **Application ID / Package**：`com.minwt.reson.ticket`
-- **Google Play**：[商店連結](https://play.google.com/store/apps/details?id=com.minwt.reson.ticket)
 - **簽署流程**：正式簽署金鑰已匯入 Play App Signing 由 Google 代管；本地上傳使用新 upload key（alias `upload`，keystore 不進 repo，路徑與密碼透過環境變數 `KEYSTORE_PATH`、`STORE_PASSWORD`、`KEY_PASSWORD` 提供）；upload key 若遺失可向 Google 申請重設。
 
 ## 視覺、原版 Icon 與啟動畫面（SplashScreen）
