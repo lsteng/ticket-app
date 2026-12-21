@@ -5,7 +5,7 @@
 
 - **Application ID / Package**：`com.minwt.reson.ticket`
 - **Google Play**：[商店連結](https://play.google.com/store/apps/details?id=com.minwt.reson.ticket)
-- **官方網站**：https://www.minwt.com/mobile/android/5101.html
+- **官方頁面**：https://lsteng.github.io/ticket-app/
 - **簽署流程**：正式簽署金鑰已匯入 Play App Signing 由 Google 代管；本地上傳使用新 upload key（alias `upload`，keystore 不進 repo，路徑與密碼透過環境變數 `KEYSTORE_PATH`、`STORE_PASSWORD`、`KEY_PASSWORD` 提供）；upload key 若遺失可向 Google 申請重設。
 
 ## 視覺、原版 Icon 與啟動畫面（SplashScreen）
