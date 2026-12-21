@@ -62,14 +62,7 @@
 專案已設定正式 Google AdMob ID，橫幅規格固定為 **320×50dp 標準橫幅（`AdSize.BANNER`）** 置中顯示（已移除所有 Adaptive Banner 寫法，窄螢幕下以 `widthIn(max = 320.dp)` 防止溢出，手機與平板高度固定 50dp；僅於載入成功後才顯示版位，未載入或失敗時不佔空白）：
 - **AdMob App ID**（`app/src/main/AndroidManifest.xml`）：`ca-app-pub-5353921907963752~7031210789`
 - **Banner 廣告單元 ID**（`app/src/main/java/com/example/ads/AdsConfig.kt`）：`ca-app-pub-5353921907963752/9214323531`
-
-## 待辦
-
-- [ ] **發布 `app-ads.txt` 供 AdMob 驗證（尚未完成）**：需於開發者官方網站根目錄發布 `app-ads.txt` 檔案（注意：該檔案應部署於網站根目錄，非本 App 專案 repo），建議內容行如下：
-  ```text
-  google.com, pub-5353921907963752, DIRECT, f08c47fec0942fa0
-  ```
-  發布完成後，請至 AdMob 後台確認 `app-ads.txt` 抓取與驗證狀態。
+- **app-ads.txt**：已部署於根網域 https://lsteng.github.io/app-ads.txt
 
 ## 授權
 
