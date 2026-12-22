@@ -69,3 +69,10 @@
 本專案採用 MIT License，詳見 [LICENSE](LICENSE)。
 
 > 本 App 資料僅供參考，實際罰鍰金額、記點與附帶處分，悉以監理機關最新公告、裁決書與主管機關認定為準。
+
+## 2026 重新上架紀錄
+
+- 2012 年舊版於 2018 年因 target API 政策被 Google 下架；2026 年以 AI Studio 重做、原始 keystore 匯入 Play App Signing（正式金鑰 Google 代管、新 upload key 本地保管），2.0 版重新上架 Google Play。
+- 商店網站指向作品入口 https://lsteng.github.io/ ，app-ads.txt 放在該根網域供 AdMob 驗證；本 repo 不再需要 GitHub Pages。
+- 商店素材（主題圖、截圖）不上傳 repo，統一在 Play Console 管理；主題圖版式與其他 App 一致（icon 左、標題右），商店 icon 維持 2012 原圖。
+- 其他作品與入口：https://lsteng.github.io/
