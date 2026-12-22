@@ -78,3 +78,7 @@
 - 商店網站指向作品入口 https://lsteng.github.io/ ，app-ads.txt 放在該根網域供 AdMob 驗證；本 repo 不再需要 GitHub Pages。
 - 商店素材（主題圖、截圖）不上傳 repo，統一在 Play Console 管理；主題圖版式與其他 App 一致（icon 左、標題右），商店 icon 維持 2012 原圖。
 - 其他作品與入口：https://lsteng.github.io/
+
+## 資料來源與免責聲明
+
+罰則資料整理自官方公開法規：[全國法規資料庫（道路交通管理處罰條例）](https://law.moj.gov.tw/)、[交通部](https://www.motc.gov.tw/)、[監理服務網](https://www.mvdis.gov.tw/)。本 App 為民間開發，非政府機關、未代表任何政府單位，實際罰鍰以監理機關公告與裁決書為準。
