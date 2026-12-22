@@ -1,5 +1,7 @@
 # 機車!紅單（2026 重做版）
 
+[Google Play](https://play.google.com/store/apps/details?id=com.minwt.reson.ticket) · [GitHub](https://github.com/lsteng/ticket-app) · [作品入口](https://lsteng.github.io/) · [MIT License](LICENSE)
+
 台灣交通違規罰則查詢 Android App，涵蓋**機車、汽車、行人**三大運具／用路人類別（共 123 筆本地罰則資料），為 2012 年舊版「機車!紅單」（`com.minwt.reson.ticket`）以 Kotlin、Jetpack Compose 與 Material 3 重新打造之現代版本。
 
 ## App 的由來（梅問題教學網原始介紹）
