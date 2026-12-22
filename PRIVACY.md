@@ -7,7 +7,7 @@
 ## 1. 本應用程式之資料處理
 
 - **不收集個人資料**：本應用程式本身不會收集、儲存、上傳或分享您的姓名、電子郵件、聯絡資訊、查詢紀錄或位置資訊。
-- **罰則資料全本地**：全部 98 筆機車違規罰則資料均儲存於應用程式本機中，離線狀態下亦可正常瀏覽與搜尋。
+- **罰則資料全本地**：全部 123 筆違規罰則資料（機車 98 筆、汽車 16 筆、行人 9 筆）均儲存於應用程式本機中，離線狀態下亦可正常瀏覽與搜尋。
 - **無帳號登入與定位**：不需註冊或登入，不要求定位、相機、聯絡人或儲存空間權限，亦未整合自建使用者行為分析 SDK。
 
 ## 2. 第三方廣告服務（Google AdMob）
@@ -36,4 +36,4 @@
 
 ## English Summary
 
-**Scooter Ticket (機車!紅單)** stores all 98 traffic violation reference records locally on your device. The app itself does **not** collect, store, or transmit personal data, and requires no login, location, or custom analytics. The app uses **Google AdMob** (Google Mobile Ads SDK) to display banner ads; AdMob may collect advertising IDs, device information, and ad interaction data in accordance with the [Google Privacy Policy](https://policies.google.com/privacy). External queries to MVDIS (`https://www.mvdis.gov.tw/`) open in your device's external browser. For inquiries, contact `reson.teng@gmail.com`.
+**Scooter Ticket (機車!紅單)** stores all 123 traffic violation reference records (motorcycle, car, and pedestrian) locally on your device. The app itself does **not** collect, store, or transmit personal data, and requires no login, location, or custom analytics. The app uses **Google AdMob** (Google Mobile Ads SDK) to display banner ads; AdMob may collect advertising IDs, device information, and ad interaction data in accordance with the [Google Privacy Policy](https://policies.google.com/privacy). External queries to MVDIS (`https://www.mvdis.gov.tw/`) open in your device's external browser. For inquiries, contact `reson.teng@gmail.com`.
