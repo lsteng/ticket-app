@@ -17,8 +17,8 @@ android {
     applicationId = "com.minwt.reson.ticket"
     minSdk = 24
     targetSdk = 37
-    versionCode = 4
-    versionName = "2.1"
+    versionCode = 5
+    versionName = "2.2"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -126,6 +126,7 @@ dependencies {
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.play.services.ads)
+  implementation(libs.androidx.fragment)
   // implementation(libs.logging.interceptor)
   // implementation(libs.moshi.kotlin)
   // implementation(libs.okhttp)
