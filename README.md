@@ -1,4 +1,4 @@
-# 機車!紅單（2026 重做版）
+# 機車!紅單（2026 重做版） [![Android CI](https://github.com/lsteng/ticket-app/actions/workflows/android.yml/badge.svg)](https://github.com/lsteng/ticket-app/actions/workflows/android.yml)
 
 [Google Play](https://play.google.com/store/apps/details?id=com.minwt.reson.ticket) · [GitHub](https://github.com/lsteng/ticket-app) · [作品入口](https://lsteng.github.io/) · [MIT License](LICENSE)
 
@@ -94,3 +94,7 @@
 ## 資料來源與免責聲明
 
 罰則資料整理自官方公開法規：[全國法規資料庫（道路交通管理處罰條例）](https://law.moj.gov.tw/)、[交通部](https://www.motc.gov.tw/)、[監理服務網](https://www.mvdis.gov.tw/)。本 App 為民間開發，非政府機關、未代表任何政府單位，實際罰鍰以監理機關公告與裁決書為準。
+
+## google-services.json（本機與 CI）
+
+`app/google-services.json` 不進版控（已列入 `.gitignore`）。Clone 後本機建置需自備該檔，放在 `app/google-services.json`；GitHub Actions CI 則由 repository secret `GOOGLE_SERVICES_JSON_B64`（該檔內容的 Base64）在建置前解碼注入。請勿提交該檔。

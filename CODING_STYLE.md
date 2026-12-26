@@ -65,3 +65,7 @@
 
 - **`README.md` 不綁版本與審查狀態**：`README.md` 聚焦專案定位、功能、資料來源、隱私與文件索引，不記載會隨每次發版變動的 `versionCode`、`versionName` 或商店送審／審查狀態。
 - **知識文件採 OKF 格式**：深入的架構、資料來源、發布流程與隱私揭露文件統一維護於 `docs/` 目錄，採 Markdown + YAML frontmatter（含 `title`、`type`、`tags`、`updated`）格式管理，更新實作時應同步修訂對應文件。
+
+## google-services.json（本機與 CI）
+
+`app/google-services.json` 不進版控（已列入 `.gitignore`）。Clone 後本機建置需自備該檔，放在 `app/google-services.json`；GitHub Actions CI 則由 repository secret `GOOGLE_SERVICES_JSON_B64`（該檔內容的 Base64）在建置前解碼注入。請勿提交該檔。

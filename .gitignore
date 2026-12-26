@@ -19,3 +19,6 @@ debug.keystore
 .android-preview/
 *.jks
 *.keystore
+
+# Firebase config: provide locally; CI injects from GOOGLE_SERVICES_JSON_B64 secret
+app/google-services.json
