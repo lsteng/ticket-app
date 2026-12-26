@@ -25,5 +25,6 @@ jobs:
           echo "fd6de3ddc5541514a8d3a622fdd0ba8f05c00c87cf303fcacf0b669571689a92  app/google-services.json" | sha256sum -c -
       - name: Build debug APK
         run: |
+          [ -f debug.keystore ] || keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           cp -n .env.example .env 2>/dev/null; chmod +x gradlew
           ./gradlew assembleDebug
