@@ -2,6 +2,11 @@ name: Build Signed Release AAB
 
 on:
   workflow_dispatch:
+    inputs:
+      upload_internal:
+        description: '自動上傳 AAB 至 Google Play 內部測試軌道'
+        type: boolean
+        default: true
   push:
     tags:
       - 'v*'
@@ -55,7 +60,23 @@ jobs:
           path: app/build/outputs/bundle/release/app-release.aab
           retention-days: 30
 
+      - name: Restore Play service account JSON
+        if: github.event_name == 'push' || inputs.upload_internal
+        run: |
+          echo "${{ secrets.PLAY_SERVICE_ACCOUNT_JSON_B64 }}" | base64 -d > "${RUNNER_TEMP}/play-sa.json"
+          test -s "${RUNNER_TEMP}/play-sa.json"
+
+      - name: Upload AAB to Google Play internal track
+        if: github.event_name == 'push' || inputs.upload_internal
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: ${{ runner.temp }}/play-sa.json
+          packageName: com.minwt.reson.ticket
+          releaseFiles: app/build/outputs/bundle/release/app-release.aab
+          track: internal
+          status: completed
+
       - name: Clean up sensitive temporary files
         if: always()
         run: |
-          rm -f "${RUNNER_TEMP}/upload-key.jks" app/google-services.json
+          rm -f "${RUNNER_TEMP}/upload-key.jks" "${RUNNER_TEMP}/play-sa.json" app/google-services.json
