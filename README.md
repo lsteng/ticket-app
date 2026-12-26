@@ -13,6 +13,18 @@
 - **原始介紹（2012，梅問題教學網）**：[【梅APP】罰單速查「機車!紅單」(Android)](https://www.minwt.com/mobile/android/5101.html)
 - **Google Play**：[商店連結](https://play.google.com/store/apps/details?id=com.minwt.reson.ticket)
 
+## 文件索引
+
+本專案開發規範與 OKF（Open Knowledge Format）知識文件整理如下：
+
+- [CODING_STYLE.md](CODING_STYLE.md)：Kotlin／Jetpack Compose 慣例、架構分層、資料原則、GA／Crashlytics 現況與同步規範
+- [docs/overview.md](docs/overview.md)：專案總覽、產品由來與三大運具核心功能
+- [docs/architecture.md](docs/architecture.md)：MVVM 模組分層、響應式版面、橫幅收合機制與單元測試結構
+- [docs/data-sources.md](docs/data-sources.md)：機車／汽車／行人本地資料檔、官方來源與核實原則
+- [docs/release.md](docs/release.md)：Play App Signing、本機／外部簽署原則、商店素材與發版前檢查清單
+- [docs/privacy.md](docs/privacy.md)：權限清單、AdMob 與 Google Analytics／Crashlytics 揭露摘要
+- [PRIVACY.md](PRIVACY.md)：對外隱私權政策全文（中／英文摘要）
+
 ## 功能特色
 
 - **三大運具罰則查詢（共 123 筆全本地內建：機車 98 筆、汽車 16 筆、行人 9 筆）**：
@@ -38,14 +50,14 @@
 ## 隱私與權限說明
 
 - **App 本身不收集任何個人資料**，三大運具共 123 筆罰則資料全數內建於本地，離線即可查詢。
-- **無登入、無定位、無自建行為分析 SDK、無第三方 API key**。
+- **無登入、無定位、無第三方自訂 API key**；已整合 Google Analytics for Firebase 與 Firebase Crashlytics（目前僅以 Android ID 作為基本啟動與當機診斷識別，尚無自訂事件），詳見 [PRIVACY.md](PRIVACY.md) 與 [docs/privacy.md](docs/privacy.md)。
 - **含 Google AdMob 標準橫幅廣告**：為顯示廣告，已宣告 Google Mobile Ads SDK 所需之 `INTERNET`、`ACCESS_NETWORK_STATE` 與 `com.google.android.gms.permission.AD_ID` 權限；AdMob 可能依 Google 隱私權政策收集廣告 ID、裝置資訊與廣告互動資料。
 - 聯絡信箱：`reson.teng@gmail.com`，詳見 [PRIVACY.md](PRIVACY.md)。
 
-## 應用程式識別資訊
+## 應用程式識別與簽署原則
 
 - **Application ID / Package**：`com.minwt.reson.ticket`
-- **簽署流程**：正式簽署金鑰已匯入 Play App Signing 由 Google 代管；本地上傳使用新 upload key（alias `upload`，keystore 不進 repo，路徑與密碼透過環境變數 `KEYSTORE_PATH`、`STORE_PASSWORD`、`KEY_PASSWORD` 提供）；upload key 若遺失可向 Google 申請重設。
+- **簽署原則**：正式簽署金鑰由 Google Play App Signing 代管；所有正式建置與簽署均於本機／外部受控環境完成，upload key、keystore 與簽署密碼絕不納入 repo 亦絕不交給 AI Studio，詳見 [docs/release.md](docs/release.md)。
 
 ## 視覺、原版 Icon 與啟動畫面（SplashScreen）
 
@@ -72,10 +84,10 @@
 
 > 本 App 資料僅供參考，實際罰鍰金額、記點與附帶處分，悉以監理機關最新公告、裁決書與主管機關認定為準。
 
-## 2026 重新上架紀錄
+## 維護與商店管理說明
 
-- 2012 年舊版於 2018 年因 target API 政策被 Google 下架；2026 年以 AI Studio 重做、原始 keystore 匯入 Play App Signing（正式金鑰 Google 代管、新 upload key 本地保管），2.0 版重新上架 Google Play。
-- 商店網站指向作品入口 https://lsteng.github.io/ ，app-ads.txt 放在該根網域供 AdMob 驗證；本 repo 不再需要 GitHub Pages。
+- 2012 年舊版於 2018 年因 target API 政策自 Google Play 下架；2026 年重新打造並改採 Google Play App Signing（正式金鑰由 Google 代管，簽署作業於本機／外部完成）重新上架 Google Play。
+- 商店網站指向作品入口 https://lsteng.github.io/ ，`app-ads.txt` 放在該根網域供 AdMob 驗證；本 repo 不需啟用 GitHub Pages。
 - 商店素材（主題圖、截圖）不上傳 repo，統一在 Play Console 管理；主題圖版式與其他 App 一致（icon 左、標題右），商店 icon 維持 2012 原圖。
 - 其他作品與入口：https://lsteng.github.io/
 
