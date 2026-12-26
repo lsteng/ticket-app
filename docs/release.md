@@ -32,7 +32,7 @@ updated: 2026-12-26
 ## 3. AI Studio 與 GitHub 同步注意事項
 
 - **`app/google-services.json` 檢查與還原**：
-  - 本專案已整合 Google Analytics for Firebase 與 Firebase Crashlytics，目前將 `app/google-services.json` 納入版控。
+  - 本專案已整合 Google Analytics for Firebase 與 Firebase Crashlytics，目前將 `app/google-services.json` 不進版控，CI 由 Secret 注入。
   - 從 AI Studio 同步程式碼至 GitHub 時，平台可能會將 `app/google-services.json` 移除；**每次同步推送後務必檢查該檔是否存在**，若原本存在但被刪除，須立即從版控歷史還原後再進行正式建置。
 - **不於程式碼中提交本機設定檔**：`local.properties`、`.env`、`*.jks`、`*.keystore` 等均已列於 `.gitignore`，不應誤提交。
 
