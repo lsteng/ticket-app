@@ -44,6 +44,8 @@ updated: 2026-12-26
 
 ## 5. 發版前檢查清單
 
+GitHub Actions CI 使用 Java 21 執行 `./gradlew testDebugUnitTest assembleDebug`。
+
 於本機準備正式版 AAB 前，建議依序確認以下項目：
 
 1. **測試通過**：於本地執行 `./gradlew :app:testDebugUnitTest`，確認罰則資料完整性與橫幅狀態測試全數通過。

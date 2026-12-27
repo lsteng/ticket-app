@@ -101,7 +101,7 @@
 
 ## CI/CD（GitHub Actions）
 
-- **CI（`.github/workflows/android.yml`）**：push 到 `main`、開啟 Pull Request，或在 Actions 頁面手動觸發（`workflow_dispatch`）時執行；注入 `google-services.json` 後以 JDK 17 執行 `./gradlew assembleDebug`，驗證專案可成功編譯。
+- **CI（`.github/workflows/android.yml`）**：push 到 `main`、開啟 Pull Request，或在 Actions 頁面手動觸發（`workflow_dispatch`）時執行；注入 `google-services.json` 後以 Java 21 執行 `./gradlew testDebugUnitTest assembleDebug`，驗證單元測試與專案編譯。
 - **簽署打包（`.github/workflows/release-aab.yml`）**：在 Actions 頁面手動觸發，或推送 `v*` tag 時執行；以 GitHub Secrets 中的 upload keystore 簽署，執行 `./gradlew bundleRelease` 產出 release AAB，並上傳為 Actions artifact（保留 30 天）供下載核對。
 - **CD（上傳 internal）**：`release-aab` 在簽署打包後，若已設定 Play service account Secret，會自動將 AAB 上傳到 Google Play **internal** 測試軌道；未設定時略過上傳，僅保留 artifact。CI/CD 不會自動發布到正式版。
 - **正式版發布（手動 promote）**：先在 internal 軌道完成驗證，再由維護者於 Play Console 手動將該版本 promote 到正式版軌道，並在 Console 完成發布操作。
