@@ -42,6 +42,21 @@
   - 新增「道安講習」說明卡片，整理官方預約／扣點講習重點與費用基準（使用者付費每小時 NT$200，實際時數與金額以通知單及官方公告為準），並提供外開交通部公路局「道路交通安全講習系統」（`https://slp.mvdis.gov.tw/user/`）與功能教學（`https://slp.mvdis.gov.tw/user/guide`）按鈕；本 App 不代查、不代預約、不儲存身分證號或單號。
   - 「關於」卡片精簡呈現用途、資料來源、非官方聲明、隱私／廣告提示與目前版本號。
 - **自適應版面與底部固定標準橫幅廣告**：採用 Material 3，手機為單欄＋底部導覽列；折疊機與平板（寬度 ≥ 840dp）切換為側邊導覽列＋左清單右詳情雙欄模式。底部整合 Google Mobile Ads（AdMob）**固定 320×50dp 標準橫幅廣告（`AdSize.BANNER`）**置中呈現，固定於底部導覽列上方（平板置於右側主內容區底部），僅於廣告載入成功時才顯示版位，載入中或失敗時不佔空白，且不遮擋清單內容與導覽列。
+[![Android CI](https://github.com/lsteng/ticket-app/actions/workflows/android.yml/badge.svg)](https://github.com/lsteng/ticket-app/actions/workflows/android.yml)
+
+
+
+## Firebase 設定檔（google-services.json）
+
+- `app/google-services.json` 含 Firebase 專案識別資訊，不納入 repo；本機建置前請自 Firebase Console 下載並放入 `app/`。
+- CI／CD 建置時，workflow 會將 GitHub Actions Secret `GOOGLE_SERVICES_JSON_B64`（google-services.json 的 base64 內容）還原為 `app/google-services.json`。
+
+## CI/CD（GitHub Actions）
+
+- **CI**（`.github/workflows/android.yml`，push／PR 至 `main` 時觸發）：使用 Java 21，將 Secret `GOOGLE_SERVICES_JSON_B64` 還原為 `app/google-services.json` 後，執行 `./gradlew testDebugUnitTest assembleDebug`；建置成功時上傳 `app-debug` artifact（`app/build/outputs/apk/debug/app-debug.apk`，保留 14 天）。
+- **Release AAB**（`.github/workflows/release-aab.yml`，手動 `workflow_dispatch` 觸發）：使用 Java 17，將 Secret `GOOGLE_SERVICES_JSON_B64` 還原為 `app/google-services.json`，並以 Secret `UPLOAD_KEYSTORE_B64`（upload keystore 的 base64 內容）搭配 `STORE_PASSWORD`、`KEY_PASSWORD` 簽署，執行 `./gradlew bundleRelease` 建置簽署版 AAB 並上傳 `app-release-aab` artifact（保留 30 天）。
+- 手動觸發 Release AAB 時，輸入 `upload_internal` 預設為 `true`：workflow 會將 Secret `PLAY_SERVICE_ACCOUNT_JSON_B64` 還原為 service account JSON，透過 Google Play Developer API 上傳 AAB 至內部測試（internal）軌道並完成 edit commit；設為 `false` 則只建置與上傳 artifact，不上傳至 Play。
+- 上述 Secret 僅存放於 GitHub Actions Secrets，請勿將 google-services.json、upload keystore、簽署密碼或 Play service account JSON 納入 repo。
 
 ## 資料來源與更新日期
 
