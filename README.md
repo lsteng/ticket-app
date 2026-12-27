@@ -1,4 +1,4 @@
-# 機車!紅單（2026 重做版） [![Android CI](https://github.com/lsteng/ticket-app/actions/workflows/android.yml/badge.svg)](https://github.com/lsteng/ticket-app/actions/workflows/android.yml)
+# 機車!紅單（2026 重做版）
 
 [Google Play](https://play.google.com/store/apps/details?id=com.minwt.reson.ticket) · [GitHub](https://github.com/lsteng/ticket-app) · [作品入口](https://lsteng.github.io/) · [MIT License](LICENSE)
 
@@ -37,7 +37,10 @@
     - **汽車（6 類，16 筆）**：`駕照無照`、`酒駕毒駕`、`行駛號誌`、`裝備與快道`、`超速危駕稽查`、`停車臨停`。
     - **行人（3 類，9 筆）**：`通行與穿越`、`平交道與安全`、`道路秩序`。
 - **注意事項**：整理現行違規記點制度（1 年內記點達 12 點吊扣駕照 2 個月、2 年內吊扣 2 次再犯吊銷駕照、道安講習折抵記點與四級逾期基準），並註明以最新法規為準。
-- **違規查詢連結**：提供一鍵按鈕以外部瀏覽器（`Intent.ACTION_VIEW`）開啟交通部公路局監理服務網（`https://www.mvdis.gov.tw/`），不使用內嵌 WebView。
+- **違規查詢、道安講習與精簡「關於」**：
+  - 提供一鍵按鈕以外部瀏覽器（`Intent.ACTION_VIEW`）開啟交通部公路局監理服務網（`https://www.mvdis.gov.tw/`），不使用內嵌 WebView。
+  - 新增「道安講習」說明卡片，整理官方預約／扣點講習重點與費用基準（使用者付費每小時 NT$200，實際時數與金額以通知單及官方公告為準），並提供外開交通部公路局「道路交通安全講習系統」（`https://slp.mvdis.gov.tw/user/`）與功能教學（`https://slp.mvdis.gov.tw/user/guide`）按鈕；本 App 不代查、不代預約、不儲存身分證號或單號。
+  - 「關於」卡片精簡呈現用途、資料來源、非官方聲明、隱私／廣告提示與目前版本號。
 - **自適應版面與底部固定標準橫幅廣告**：採用 Material 3，手機為單欄＋底部導覽列；折疊機與平板（寬度 ≥ 840dp）切換為側邊導覽列＋左清單右詳情雙欄模式。底部整合 Google Mobile Ads（AdMob）**固定 320×50dp 標準橫幅廣告（`AdSize.BANNER`）**置中呈現，固定於底部導覽列上方（平板置於右側主內容區底部），僅於廣告載入成功時才顯示版位，載入中或失敗時不佔空白，且不遮擋清單內容與導覽列。
 
 ## 資料來源與更新日期
@@ -93,16 +96,4 @@
 
 ## 資料來源與免責聲明
 
-罰則資料整理自官方公開法規：[全國法規資料庫（道路交通管理處罰條例）](https://law.moj.gov.tw/)、[交通部](https://www.motc.gov.tw/)、[監理服務網](https://www.mvdis.gov.tw/)。本 App 為民間開發，非政府機關、未代表任何政府單位，實際罰鍰以監理機關公告與裁決書為準。
-
-## google-services.json（本機與 CI）
-
-`app/google-services.json` 不進版控（已列入 `.gitignore`）。Clone 後本機建置需自備該檔，放在 `app/google-services.json`；GitHub Actions CI 則由 repository secret `GOOGLE_SERVICES_JSON_B64`（該檔內容的 Base64）在建置前解碼注入。請勿提交該檔。
-
-## CI/CD（GitHub Actions）
-
-- **CI（`.github/workflows/android.yml`）**：push 到 `main`、開啟 Pull Request，或在 Actions 頁面手動觸發（`workflow_dispatch`）時執行；注入 `google-services.json` 後以 Java 21 執行 `./gradlew testDebugUnitTest assembleDebug`，驗證單元測試與專案編譯。
-- **簽署打包（`.github/workflows/release-aab.yml`）**：在 Actions 頁面手動觸發，或推送 `v*` tag 時執行；以 GitHub Secrets 中的 upload keystore 簽署，執行 `./gradlew bundleRelease` 產出 release AAB，並上傳為 Actions artifact（保留 30 天）供下載核對。
-- **CD（上傳 internal）**：`release-aab` 在簽署打包後，若已設定 Play service account Secret，會自動將 AAB 上傳到 Google Play **internal** 測試軌道；未設定時略過上傳，僅保留 artifact。CI/CD 不會自動發布到正式版。
-- **正式版發布（手動 promote）**：先在 internal 軌道完成驗證，再由維護者於 Play Console 手動將該版本 promote 到正式版軌道，並在 Console 完成發布操作。
-- **Secrets 與最小權限**：`GOOGLE_SERVICES_JSON`、`ANDROID_KEYSTORE_BASE64`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`、`ANDROID_STORE_PASSWORD`、`PLAY_SERVICE_ACCOUNT_JSON` 只存放在 GitHub Actions Secrets，不寫入 repo、不輸出到 log；兩個 workflow 的 `GITHUB_TOKEN` 權限均限制為 `contents: read`。Play service account 僅授予此 App 上傳 internal 軌道所需的最小權限，不具正式版發布權限；keystore 與密碼僅在 runner 執行期間還原使用。
+罰則與道安講習資訊整理自官方公開來源：[全國法規資料庫（道路交通管理處罰條例）](https://law.moj.gov.tw/)、[交通部](https://www.motc.gov.tw/)、[監理服務網](https://www.mvdis.gov.tw/)、[道路交通安全講習系統](https://slp.mvdis.gov.tw/user/)（[功能教學](https://slp.mvdis.gov.tw/user/guide)）。本 App 為非官方工具，與交通部公路局、監理機關無隸屬或合作關係；實際罰鍰與查詢、預約、繳費、銷案結果均以官方系統、通知單及主管機關公告裁決為準。

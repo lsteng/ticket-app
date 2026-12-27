@@ -8,7 +8,7 @@ tags:
   - google-play
   - play-app-signing
   - maintenance
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # 發布、簽署與維護原則
@@ -48,7 +48,7 @@ GitHub Actions CI 使用 Java 21 執行 `./gradlew testDebugUnitTest assembleDeb
 
 於本機準備正式版 AAB 前，建議依序確認以下項目：
 
-1. **測試通過**：於本地執行 `./gradlew :app:testDebugUnitTest`，確認罰則資料完整性與橫幅狀態測試全數通過。
+1. **測試通過**：於本地執行 `./gradlew :app:testDebugUnitTest`，確認罰則資料完整性、橫幅狀態與官方連結／版本測試全數通過。
 2. **設定檔齊全**：確認 `app/google-services.json` 存在且為對應正式專案設定；確認 `AndroidManifest.xml` 與 `AdsConfig.kt` 均為正式 AdMob ID（無殘留測試 ID）。
 3. **廣告行為正常**：確認底部 AdMob 橫幅為固定 `320×50dp` 標準橫幅，載入前與失敗時不留空白，且不遮擋清單或導覽列。
 4. **隱私與 Data Safety 一致**：若新增或變更 SDK、權限或遙測項目，須同步更新 `PRIVACY.md`、`docs/privacy.md` 及 Google Play Console 的 Data Safety 表單。

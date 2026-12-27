@@ -46,14 +46,31 @@
     <string name="notices_disclaimer">本頁內容為現行通用制度整理，各項記點條件、折抵次數與吊扣處分皆以最新法規及監理機關裁決為準。</string>
 
     <!-- Official query tab -->
-    <string name="official_query_title">線上違規查詢</string>
-    <string name="official_query_subtitle">前往交通部公路局監理服務網查詢個人未結案交通違規</string>
+    <string name="official_query_title">官方查詢與關於</string>
+    <string name="official_query_subtitle">外開監理服務網、道安講習系統官方網站，並檢視本 App 說明</string>
     <string name="mvdis_card_title">監理服務網｜交通違規查詢</string>
     <string name="mvdis_card_desc">點擊下方按鈕將以外部瀏覽器開啟官方監理服務網（https://www.mvdis.gov.tw/）。本 App 不內嵌網頁，亦不會存取您的個人查詢資料。</string>
     <string name="mvdis_open_button">開啟監理服務網查詢</string>
     <string name="mvdis_open_error">無法開啟外部瀏覽器，請手動前往 https://www.mvdis.gov.tw/</string>
     <string name="mvdis_prepare_title">查詢前建議準備資料</string>
-    <string name="mvdis_prepare_body">• 車主身分證字號（或公司統一編號）\n• 出生年月日\n• 機車車牌號碼（如需查詢特定車輛）</string>
+    <string name="mvdis_prepare_body">• 車主身分證字號（或公司統一編號）\n• 出生年月日\n• 車牌號碼（如需查詢特定車輛）</string>
+
+    <!-- Road safety course (道安講習) -->
+    <string name="slp_card_title">道安講習｜官方系統與流程說明</string>
+    <string name="slp_card_intro">本 App 僅提供流程說明並外開交通部公路局「道路交通安全講習系統」，不代查、不代預約，亦不儲存您的身分證號或講習單號。</string>
+    <string name="slp_booking_title">查單號與預約上課</string>
+    <string name="slp_booking_body">• 收到講習通知單後，至官方系統點選「預約違規講習」，輸入身分證號／居留證號／公司統編查詢講習單（單號以通知單及官方系統顯示為準），再選縣市／講習單位、課程與時間完成預約。\n• 114年3月1日起違規產生之講習單始可使用該預約功能。\n• 報名成功將產生 QR-code 供數位報到；上課當日請攜帶講習通知單與身分證明文件至講習單位報到、繳款並列印收據，完成講習後即可銷案。\n• 官方系統另提供「查詢／取消報名紀錄」（可列印上課／繳費證明）與「各縣市講習班查詢」。</string>
+    <string name="slp_deduction_title">扣點講習</string>
+    <string name="slp_deduction_body">違規記點 1 年內達 6 點以上、未達 12 點者，可至官方系統「申請扣點講習」輸入身分證字號申請；課程為 3 小時。</string>
+    <string name="slp_fee_title">費用規範</string>
+    <string name="slp_fee_body">講習費用依使用者付費原則、每小時新臺幣 200 元計算（例如 3 小時為 600 元）；實際時數、金額、繳費方式與期限悉以講習通知單及官方系統／講習單位公告為準。</string>
+    <string name="slp_open_system_button">開啟道路交通安全講習系統</string>
+    <string name="slp_open_guide_button">查看官方功能教學</string>
+    <string name="slp_open_error">無法開啟外部瀏覽器，請手動前往 %1$s</string>
+    <string name="slp_unofficial_disclaimer">本 App 為非官方工具，與交通部公路局、監理機關無隸屬或合作關係；查詢、預約、繳費與銷案結果均以官方系統及通知單為準。</string>
+
+    <!-- Simplified About card -->
     <string name="about_card_title">關於「機車!紅單」</string>
-    <string name="about_card_body">本 App 為 2012 年「機車!紅單」重做版，沿用紅印章與米白紙面概念重製，內建 98 筆 2026-12 現行機車違規罰則資料，離線即可查詢。\n\n• 罰則資料全本地、無登入、無定位、無自建分析\n• 底部含 Google AdMob 橫幅廣告（AdMob 依 Google 隱私權政策處理廣告相關資訊）\n• 聯絡信箱：reson.teng@gmail.com</string>
+    <string name="about_version_badge">v%1$s</string>
+    <string name="about_card_body">• 用途：離線查詢台灣機車、汽車與行人交通違規罰則（共 123 筆），並提供官方查詢與道安講習外開連結。\n• 資料來源：整理自全國法規資料庫（道路交通管理處罰條例）與交通部公開資訊，僅供參考，以監理機關裁決為準。\n• 非官方聲明：民間開發之非官方工具，與交通部公路局及監理機關無隸屬或合作關係。\n• 隱私與廣告：資料全本地、免登入、無定位；內含 Google AdMob 橫幅廣告，並以 Google Analytics／Crashlytics 進行基本統計與當機診斷。\n• 聯絡信箱：reson.teng@gmail.com</string>
 </resources>

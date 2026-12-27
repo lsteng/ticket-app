@@ -10,7 +10,7 @@ tags:
   - mvvm
   - admob
   - firebase
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # 系統架構與技術設計
@@ -50,7 +50,7 @@ app/src/main/
 │       │   ├── ViolationsScreen.kt         # 運具切換、搜尋列、分類 chips、違規清單與空狀態
 │       │   ├── ViolationDetailPane.kt      # 罰則詳情、官方來源連結與 BackHandler
 │       │   ├── NoticesScreen.kt            # 記點與注意事項說明頁
-│       │   └── OfficialQueryScreen.kt      # 監理服務網外部瀏覽器開啟頁
+│       │   └── OfficialQueryScreen.kt      # 監理服務網、道安講習官方外開連結與精簡關於頁
 │       └── theme/
 │           ├── Color.kt                    # 印章磚紅、米白紙面與深淺色系統色票
 │           ├── Theme.kt                    # Material 3 主題與紙面直條紋背景 Modifier
@@ -92,3 +92,4 @@ app/src/main/
 
 - `ViolationCsvParserTest.kt`：驗證機車 98 筆原檔與原始資料一致、分類齊全、關鍵金額無誤；驗證汽車 16 筆與行人 9 筆筆數正確、跨運具代碼唯一、每筆皆具 `law.moj.gov.tw` 官方來源與查核日期、分運具搜尋隔離正常。
 - `AdMobBannerStateTest.kt`：驗證 `LOADING`／`FAILED` 佔位為 `0×0px`、`LOADED` 於手機與平板置中呈現 `320×50dp`、窄螢幕不溢出，以及載入失敗回落為零高度。
+- `OfficialLinksAndVersionTest.kt`：驗證監理服務網與道安講習系統／功能教學官方網址常數、`applicationId` 及 `BuildConfig` 版本設定一致性。

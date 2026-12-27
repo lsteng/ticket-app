@@ -9,7 +9,7 @@ tags:
   - admob
   - firebase-analytics
   - crashlytics
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # 隱私權、權限與第三方 SDK 揭露
@@ -20,7 +20,7 @@ updated: 2026-12-26
 
 - **App 本身不收集個人資料**：無帳號註冊／登入、無自建後端伺服器、不存取定位、相機、通訊錄或儲存空間，亦不保存或上傳使用者的搜尋關鍵字與瀏覽紀錄。
 - **罰則資料全本地離線運作**：123 筆交通違規罰則資料（機車 98 筆、汽車 16 筆、行人 9 筆）均內建於本機資產中，無網路時仍可正常查詢。
-- **外部網站採系統瀏覽器開啟**：「違規查詢」分頁前往交通部公路局監理服務網（`https://www.mvdis.gov.tw/`），以及詳情頁前往全國法規資料庫（`https://law.moj.gov.tw/`），均透過 `Intent.ACTION_VIEW` 由外部瀏覽器開啟，不使用內嵌 WebView，App 不會攔截或記錄使用者的查詢內容。
+- **外部網站採系統瀏覽器開啟**：「違規查詢」分頁前往交通部公路局監理服務網（`https://www.mvdis.gov.tw/`）、道路交通安全講習系統（`https://slp.mvdis.gov.tw/user/`）與功能教學（`https://slp.mvdis.gov.tw/user/guide`），以及詳情頁前往全國法規資料庫（`https://law.moj.gov.tw/`），均透過 `Intent.ACTION_VIEW` 由外部瀏覽器開啟，不使用內嵌 WebView；App 不代查、不代預約，亦不攔截或儲存身分證號、居留證號、公司統編、講習單號或任何查詢內容。
 
 ## 2. Android 權限宣告（`AndroidManifest.xml`）
 

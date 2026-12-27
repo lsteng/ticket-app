@@ -1,6 +1,6 @@
 # 隱私權政策（Privacy Policy）
 
-**最後更新日期：2026-12**
+**最後更新日期：2026-12-27**
 
 「機車!紅單」重視您的隱私。本應用程式本身**不收集任何個人資料**，且所有交通違規罰則資料均完整內建於本機；本應用程式透過 Google AdMob 顯示橫幅廣告，相關資訊揭露如下。
 
@@ -34,7 +34,12 @@
 
 ## 4. 外部連結
 
-「違規查詢」分頁提供開啟交通部公路局「監理服務網」（`https://www.mvdis.gov.tw/`）之捷徑按鈕。點擊後將透過 Android 系統外部瀏覽器開啟該官方網站，本應用程式不內嵌網頁，亦不會存取或記錄您於監理服務網輸入的任何查詢資料。
+「違規查詢」分頁提供開啟以下官方網站之捷徑按鈕：
+
+- 交通部公路局「監理服務網」（`https://www.mvdis.gov.tw/`）
+- 交通部公路局「道路交通安全講習系統」（`https://slp.mvdis.gov.tw/user/`）與功能教學（`https://slp.mvdis.gov.tw/user/guide`）
+
+點擊後將透過 Android 系統外部瀏覽器開啟官方網站，本應用程式不內嵌網頁、不代查、不代預約，亦不會存取或儲存您於官方網站輸入之身分證號、居留證號、公司統編、講習單號或任何查詢資料。
 
 ## 5. 聯絡方式
 
@@ -46,4 +51,4 @@
 
 ## English Summary
 
-**Scooter Ticket (機車!紅單)** stores all 123 traffic violation reference records (motorcycle, car, and pedestrian) locally on your device. The app itself does **not** collect, store, or transmit personal data, and requires no login or location permission. The app uses **Google AdMob** (Google Mobile Ads SDK) to display banner ads, as well as **Google Analytics for Firebase** and **Firebase Crashlytics** (using Android ID) for usage analytics and crash diagnostics; these services may collect device identifiers, approximate IP-based location, app interaction events, crash logs, and diagnostics in accordance with the [Google Privacy Policy](https://policies.google.com/privacy). External queries to MVDIS (`https://www.mvdis.gov.tw/`) open in your device's external browser. For inquiries, contact `reson.teng@gmail.com`.
+**Scooter Ticket (機車!紅單)** stores all 123 traffic violation reference records (motorcycle, car, and pedestrian) locally on your device. The app itself does **not** collect, store, or transmit personal data, and requires no login or location permission. The app uses **Google AdMob** (Google Mobile Ads SDK) to display banner ads, as well as **Google Analytics for Firebase** and **Firebase Crashlytics** (using Android ID) for usage analytics and crash diagnostics; these services may collect device identifiers, approximate IP-based location, app interaction events, crash logs, and diagnostics in accordance with the [Google Privacy Policy](https://policies.google.com/privacy). External links to MVDIS (`https://www.mvdis.gov.tw/`) and the Road Safety Course System (`https://slp.mvdis.gov.tw/user/` and `https://slp.mvdis.gov.tw/user/guide`) open in your device's external browser; the app does not perform proxy lookups/bookings or store ID or notice numbers. For inquiries, contact `reson.teng@gmail.com`.
